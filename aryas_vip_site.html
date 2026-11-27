@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090608">
+<title>ARYAS VIP — Login</title>
+<style>
+:root{--red:#ff174b;--red2:#c90035;--muted:#bbaeb4;--panel:#170d11;--line:#54202e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:#080608;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#32101c55,transparent 55%),linear-gradient(135deg,#080608,#10080c 55%,#070608)}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.wrap{position:relative;z-index:1;width:min(100% - 32px,590px);margin:34px auto 50px}
+.notice{border:1px solid #ff315c;border-radius:25px;padding:18px 20px;display:flex;align-items:center;gap:16px;background:#16090e;box-shadow:0 0 18px #ff174b38,inset 0 0 20px #ff174b0c;margin-bottom:28px}
+.bell{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#4b1022;color:#ff315c;font-size:25px;flex:none}
+.notice strong{color:#ff4168;font-size:17px}.notice p{margin:6px 0 0;color:#c7b8be;font-size:13px;line-height:1.5}.close{margin-left:auto;background:none;border:0;color:#b9a8ae;font-size:23px;cursor:pointer}
+.welcome{background:#dbeaff;color:#174579;border-radius:7px;padding:23px 24px;margin:0 0 28px;box-shadow:0 4px 20px #0005;display:flex;gap:13px;align-items:flex-start;font-size:19px;line-height:1.5}
+.welcome .person{font-size:23px}.welcome button{margin-left:auto;background:none;border:0;color:#62758d;font-size:25px;cursor:pointer}
+.card{background:linear-gradient(145deg,#1b0d12,#12090d);border:1px solid #54202e;border-radius:7px;padding:42px 38px 44px;box-shadow:0 0 30px #0009,0 0 18px #ff174b12}
+.badge{margin:0 auto 27px;width:max-content;border:1px solid #7a2038;background:#3a1020;color:#ff456c;border-radius:30px;padding:10px 22px;font-weight:800;letter-spacing:1.4px;font-size:15px;box-shadow:0 0 15px #ff174b20}
+h1{text-align:center;font-size:clamp(27px,7vw,40px);margin:0;font-weight:800;letter-spacing:-1px}h1 span{color:#ff315d}
+.sub{text-align:center;color:#bbaab2;font-size:17px;margin:12px 0 38px}
+.field{position:relative;margin:0 0 24px}.field .ico{position:absolute;left:23px;top:50%;transform:translateY(-50%);color:#b99ca7;font-size:21px}
+input[type=text],input[type=password]{width:100%;height:88px;border-radius:19px;border:1px solid #59404a;background:#25181d;color:#fff;padding:0 58px 0 68px;font-size:23px;outline:none;transition:.2s}
+input::placeholder{color:#bbaab2}input:focus{border-color:#ff315d;box-shadow:0 0 0 3px #ff174b20}
+.toggle{position:absolute;right:18px;top:50%;transform:translateY(-50%);border:0;background:none;color:#c9aeb8;font-size:20px;cursor:pointer}
+.keep{display:flex;align-items:center;gap:13px;color:#eee;font-size:17px;margin:32px 5px 35px}.keep input{width:20px;height:20px;accent-color:var(--red)}
+.submit{width:100%;height:88px;border:0;border-radius:8px;color:#fff;font-size:23px;font-weight:850;letter-spacing:.5px;background:linear-gradient(100deg,#ff174b,#cf0037);box-shadow:0 8px 25px #ff174b35;cursor:pointer}.submit:active{transform:scale(.99)}
+.register{text-align:center;font-size:17px;color:#eee;margin:46px 0 0}.register button{border:0;background:none;color:#ff456b;font-size:inherit;cursor:pointer}
+.msg{display:none;margin-top:18px;padding:12px;border-radius:9px;background:#35111d;color:#ffd4df;text-align:center;font-size:14px}
+@media(max-width:480px){.wrap{width:min(100% - 28px,590px);margin-top:28px}.card{padding:34px 20px 35px}.notice{padding:15px}.welcome{font-size:17px;padding:18px}.sub{font-size:16px;margin-bottom:32px}input[type=text],input[type=password]{height:76px;font-size:20px}.submit{height:78px;font-size:20px}.keep{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<main class="wrap">
+  <div class="notice" id="notice"><div class="bell">♟</div><div><strong>👋 Welcome to ARYAS VIP</strong><p>Welcome! Sign in to access your panel.</p></div><button class="close" aria-label="Close" onclick="this.parentElement.remove()">×</button></div>
+  <div class="welcome" id="welcome"><span class="person">♙</span><span>Welcome Stranger!<br>Please <b>login</b> to continue.</span><button aria-label="Close" onclick="this.parentElement.remove()">×</button></div>
+  <section class="card">
+    <div class="badge">◆ &nbsp; VIP SYSTEM</div>
+    <h1>Welcome To <span>ARYAS</span></h1>
+    <p class="sub">Please login to access your panel</p>
+    <form id="login">
+      <div class="field"><span class="ico">♙</span><input type="text" placeholder="Username" autocomplete="username" required></div>
+      <div class="field"><span class="ico">⚿</span><input id="password" type="password" placeholder="Password" autocomplete="current-password" required><button class="toggle" type="button" onclick="togglePassword()" aria-label="Show password">◉</button></div>
+      <label class="keep"><input type="checkbox"> Keep me logged in</label>
+      <button class="submit" type="submit">⇥ &nbsp; LOGIN TO PANEL</button>
+      <div class="msg" id="msg">This is the visual demo. Connect a secure authentication backend before using real accounts.</div>
+    </form>
+  </section>
+  <p class="register">Need an account? <button type="button" onclick="document.getElementById('msg').style.display='block'">Register here</button></p>
+</main>
+<script>
+function togglePassword(){const p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
+document.getElementById('login').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').style.display='block'});
+const c=document.getElementById('particles'),ctx=c.getContext('2d');let pts=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);pts=Array.from({length:38},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;ctx.fillStyle='#ff315d';ctx.fillRect(p.x,p.y,2,2);for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<145){ctx.strokeStyle=`rgba(255,35,83,${(1-d/145)*.16})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body></html>
